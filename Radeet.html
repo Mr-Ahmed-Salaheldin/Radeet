@@ -3,370 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رضيت | Radeet — أذكار موثقة بالقرآن والسنة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --text: #1f2933;
-      --muted: #5b6770;
-      --primary: #1f6f5b;
-      --primary-soft: #e6f2ee;
-      --border: #e3dfd7;
-      --accent: #b78a3e;
-      --shadow: 0 8px 24px rgba(31, 41, 51, 0.06);
-    }
-
-    body.dark {
-      --bg: #111618;
-      --surface: #1a2225;
-      --text: #edf2f4;
-      --muted: #9aa7ae;
-      --primary: #3ea38a;
-      --primary-soft: #1f332e;
-      --border: #2a3539;
-      --accent: #d4aa60;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      padding-bottom: 48px;
-    }
-
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-
-    .nav-container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand h1 {
-      font-family: 'Amiri', serif;
-      font-size: 1.7rem;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-
-    .brand span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .theme-btn {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    main {
-      max-width: 860px;
-      margin: 24px auto 0;
-      padding: 0 16px;
-    }
-
-    .intro {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .intro p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn, .filter-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .filter-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .progress-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .progress-text {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .reset-btn {
-      background: transparent;
-      color: var(--accent);
-      border: none;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .card.done {
-      border-color: var(--primary);
-      opacity: 0.72;
-    }
-
-    .dhikr-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      line-height: 2.05;
-      margin-bottom: 14px;
-      text-align: right;
-    }
-
-    .source-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .meaning-box {
-      display: none;
-      background: var(--bg);
-      border-right: 3px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .meaning-box.open {
-      display: block;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-top: 1px dashed var(--border);
-      padding-top: 12px;
-    }
-
-    .action-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .count-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 22px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 110px;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-    }
-
-    .count-btn:active {
-      transform: scale(0.96);
-    }
-
-    .card.done .count-btn {
-      background: #4b7f72;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 0 16px;
-    }
-
-    @media (max-width: 600px) {
-      .dhikr-text {
-        font-size: 1.35rem;
-      }
-      .count-btn {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <h1>رضيت</h1>
-        <span>Radeet — أذكار موثقة بالقرآن والسنة</span>
-      </div>
-      <button class="theme-btn" id="themeToggle" type="button">الوضع الليلي</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <p>أذكار وأدعية ثابتة ومخرّجة من القرآن الكريم والسنة النبوية الصحيحة، بتجربة قراءة هادئة وبدون إعلانات مزعجة.</p>
-    </section>
-
-    <div class="controls-row" id="tabs">
-      <button class="tab-btn active" data-cat="morning">أذكار الصباح</button>
-      <button class="tab-btn" data-cat="evening">أذكار المساء</button>
-      <button class="tab-btn" data-cat="sleep">أذكار النوم</button>
-      <button class="tab-btn" data-cat="feeling">حسب الحالة والشعور</button>
-      <button class="tab-btn" data-cat="notes">تنبيهات وتصحيحات</button>
-    </div>
-
-    <div class="controls-row" id="timeFilter">
-      <button class="filter-btn active" data-mode="all">الورد الكامل</button>
-      <button class="filter-btn" data-mode="quick">ورد سريع (3 دقائق)</button>
-    </div>
-
-    <div class="progress-wrap" id="progressBar">
-      <div class="progress-text" id="progressText">أنجزت 0 من 0</div>
-      <button class="reset-btn" id="resetBtn" type="button">إعادة العدّ</button>
-    </div>
-
-    <div id="athkarList"></div>
-  </main>
-
-  <footer>
-    <p>منصة «رضيت | Radeet» — جميع النصوص في هذه النسخة الأولية منتقاة من القرآن الكريم وصحيحي البخاري ومسلم وحصن المسلم. يُرجى المراجعة العلمية الدورية قبل الإطلاق العام.</p>
-  </footer>
-
-  <script>
-    const DATA = {
-      morning: [
-        {
-          id: "m1",
-          quick: true,
-          text: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةاختيار ممتاز وموفق جداً! اسم **«رضيت» (`Radeet`)** قصير، سهل النطق والحفظ، وله وقع إيماني دافئ ومباشر، كما أنه مناسب جداً ليكون رابطاً لموقع (`radeet` على GitHub Pages الآن، أو `radeet.com` مستقبلاً).
-
-إليك **ملف البداية الجاهز (`index.html`)** لموقع **«رضيت» (`Radeet`)** لكي ترفعه مباشرة على حسابك في **GitHub** وتراه يعمل أمامك خلال دقائق.
-
----
-
-### أولاً: ماذا يضم هذا الإصدار الأول؟
-* **هوية «رضيت»** مع تصميم عربي هادئ (RTL) متجاوب مع الهاتف والكمبيوتر.
-* **أقسام الأذكار:** أذكار الصباح، أذكار المساء، أذكار النوم، وأذكار حسب الحالة والشعور (مثل الضيق والقلق).
-* **شارة التوثيق** أسفل كل ذكر (المصدر والدرجة/التخريج)، و**زر "افهم ما تقول"** لعرض الفضل أو المعنى باختصار.
-* **محرك الورد حسب الوقت** (3 دقائق / كامل) + **عدّاد تسبيح لمسي** + **الوضع الليلي والنهاري**.
-* *ملاحظة:* يعمل الملف مباشرة في المتصفح بدون الحاجة لأي خوادم أو قواعد بيانات مدفوعة، ويحفظ اختيار الوضع الليلي محلياً في متصفح المستخدم.
-
----
-
-### ثانياً: كود ملف `index.html`
-
-انسخ الكود التالي بالكامل، واحفظه على جهازك في ملف باسم **`index.html`** (بترميز UTF-8):
-
-```html
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رضيت | Radeet - أذكار موثقة</title>
+  <title>رضيت | Radeet — أذكار موثقة</title>
   <style>
     :root {
       --bg: #f6f8f6;
@@ -401,10 +38,7 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    .container { max-width: 780px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -413,18 +47,11 @@
       padding: 16px 0 20px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
+      gap: 12px;
     }
 
-    .brand h1 {
-      font-size: 1.8rem;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .brand h1 { font-size: 1.8rem; color: var(--accent); margin-bottom: 2px; }
+    .brand p { font-size: 0.9rem; color: var(--muted); }
 
     .icon-btn {
       background: var(--card);
@@ -436,12 +63,7 @@
       font-size: 0.9rem;
     }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
     .tab-btn, .filter-btn {
       background: var(--card);
@@ -479,23 +101,11 @@
       transition: background 0.2s, border-color 0.2s;
     }
 
-    .card.completed {
-      background: var(--done);
-      border-color: var(--accent);
-    }
+    .card.completed { background: var(--done); border-color: var(--accent); }
 
-    .dhikr-text {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
+    .dhikr-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .badge {
       background: var(--accent-soft);
@@ -545,9 +155,7 @@
       color: var(--muted);
     }
 
-    .info-box.open {
-      display: block;
-    }
+    .info-box.open { display: block; }
 
     footer {
       text-align: center;
@@ -650,7 +258,11 @@
 
     let currentCategory = "morning";
     let currentMode = "all";
-    let progress = {};
+    let progress = JSON.parse(localStorage.getItem("radeet-progress") || "{}");
+
+    function saveProgress() {
+      localStorage.setItem("radeet-progress", JSON.stringify(progress));
+    }
 
     function setCategory(cat, btn) {
       currentCategory = cat;
@@ -670,12 +282,14 @@
       const current = progress[id] || 0;
       if (current < target) {
         progress[id] = current + 1;
+        saveProgress();
         render();
       }
     }
 
     function resetCounters() {
       progress = {};
+      saveProgress();
       render();
     }
 
@@ -696,6 +310,11 @@
       const items = ATHKAR_DATA.filter(item =>
         item.category.includes(currentCategory) && (currentMode === "all" || item.short)
       );
+
+      if (!items.length) {
+        list.innerHTML = '<div class="card">لا توجد أذكار مطابقة للفلتر الحالي.</div>';
+        return;
+      }
 
       list.innerHTML = items.map(item => {
         const count = progress[item.id] || 0;
