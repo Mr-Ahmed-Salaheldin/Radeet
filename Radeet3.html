@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رضيت | Radeet — أذكار موثقة</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1c2b24;
+      --muted: #5a6f65;
+      --accent: #1e6b52;
+      --accent-soft: #e6f2ee;
+      --border: #dce5e1;
+      --done: #d4ebe2;
+    }
+    body.dark {
+      --bg: #101714;
+      --card: #18231f;
+      --text: #edf3f0;
+      --muted: #9eb3aa;
+      --accent: #4db390;
+      --accent-soft: #1f332c;
+      --border: #283832;
+      --done: #1e3b30;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 16px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.8rem; color: var(--accent); }
+    .brand p { font-size: 0.9rem; color: var(--muted); }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn, .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .filters-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card.completed { background: var(--done); border-color: var(--accent); }
+    .dhikr-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .counter-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .info-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .info-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border-right: 3px solid var(--accent);
+      color: var(--muted);
+    }
+    .info-box.open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>رضيت <span style="font-size:1rem;font-weight:400;">Radeet</span></h1>
+        <p>أذكار يومية موثقة من القرآن الكريم والسنة النبوية الصحيحة</p>
+      </div>
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+    </header>
+    <div class="controls" id="tabs">
+      <button class="tab-btn active" onclick="setCategory('morning', this)">أذكار الصباح</button>
+      <button class="tab-btn" onclick="setCategory('evening', this)">أذكار المساء</button>
+      <button class="tab-btn" onclick="setCategory('sleep', this)">أذكار النوم</button>
+      <button class="tab-btn" onclick="setCategory('feeling', this)">حسب الحالة والشعور</button>
+    </div>
+    <div class="filters-row">
+      <div>
+        <span>الورد: </span>
+        <button class="filter-btn active" onclick="setMode('all', this)">كامل</button>
+        <button class="filter-btn" onclick="setMode('short', this)">مختصر (3 دقائق)</button>
+      </div>
+      <button class="icon-btn" onclick="resetCounters()">↺ إعادة العد</button>
+    </div>
+    <main id="list"></main>
+  </div>
+  <script>
+    const ATHKAR_DATA = [
+      { id: 1, category: ["morning", "evening"], short: true, text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", source: "سنن أبي داود / الترمذي", count: 3, meaning: "إعلان الرضا التام بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً." },
+      { id: 2, category: ["morning", "evening"], short: true, text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", source: "النسائي / الحاكم", count: 1, meaning: "طلب العون من الله لإصلاح الشأن وعدم الاعتماد على النفس." },
+      { id: 3, category: ["morning"], short: true, text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", source: "سنن الترمذي", count: 1, meaning: "استحضار أن الحياة والتدبير والبعث بقدرة الله." },
+      { id: 4, category: ["evening"], short: true, text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.", source: "سنن الترمذي", count: 1, meaning: "تفويض الأمر لله في المساء." },
+      { id: 5, category: ["sleep"], short: true, text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.", source: "صحيح البخاري", count: 1, meaning: "افتتاح النوم بذكر الله وتفويض الأمر إليه." },
+      { id: 6, category: ["feeling"], short: true, text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.", source: "آل عمران: 173 / البخاري", count: 1, meaning: "الاعتماد على الله عند الشدائد والمواقف الصعبة." }
+    ];
+    let currentCategory = "morning", currentMode = "all";
+    let progress = JSON.parse(localStorage.getItem("radeet-progress") || "{}");
+    function setCategory(cat, btn) { currentCategory = cat; document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); render(); }
+    function setMode(mode, btn) { currentMode = mode; document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); render(); }
+    function increment(id, target) { const c = progress[id] || 0; if (c < target) { progress[id] = c + 1; localStorage.setItem("radeet-progress", JSON.stringify(progress)); render(); } }
+    function resetCounters() { progress = {}; localStorage.removeItem("radeet-progress"); render(); }
+    function toggleInfo(id) { document.getElementById("info-" + id)?.classList.toggle("open"); }
+    function toggleTheme() { document.body.classList.toggle("dark"); const d = document.body.classList.contains("dark"); localStorage.setItem("radeet-theme", d ? "dark" : "light"); document.getElementById("themeToggle").textContent = d ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي"; }
+    function render() {
+      const list = document.getElementById("list");
+      const items = ATHKAR_DATA.filter(i => i.category.includes(currentCategory) && (currentMode === "all" || i.short));
+      list.innerHTML = items.map(i => {
+        const c = progress[i.id] || 0, done = c >= i.count;
+        return `<article class="card ${done ? "completed" : ""}"><div class="dhikr-text">${i.text}</div><div class="meta-row"><span class="badge">المصدر: ${i.source}</span><span class="badge">التكرار: ${i.count}</span></div><div class="card-actions"><button class="counter-btn" onclick="increment(${i.id}, ${i.count})">${done ? "✓ تم" : `${c} / ${i.count}`}</button><button class="info-btn" onclick="toggleInfo(${i.id})">افهم ما تقول</button></div><div class="info-box" id="info-${i.id}">${i.meaning}</div></article>`;
+      }).join("");
+    }
+    if (localStorage.getItem("radeet-theme") === "dark") { document.body.classList.add("dark"); document.getElementById("themeToggle").textContent = "☀️ الوضع النهاري"; }
+    render();
+  </script>
+</body>
+</html>
