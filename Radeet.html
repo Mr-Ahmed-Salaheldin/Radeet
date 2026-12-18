@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رضيت | Radeet — أذكار موثقة بالقرآن والسنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6770;
+      --primary: #1f6f5b;
+      --primary-soft: #e6f2ee;
+      --border: #e3dfd7;
+      --accent: #b78a3e;
+      --shadow: 0 8px 24px rgba(31, 41, 51, 0.06);
+    }
+
+    body.dark {
+      --bg: #111618;
+      --surface: #1a2225;
+      --text: #edf2f4;
+      --muted: #9aa7ae;
+      --primary: #3ea38a;
+      --primary-soft: #1f332e;
+      --border: #2a3539;
+      --accent: #d4aa60;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .nav-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .theme-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn, .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      background: transparent;
+      color: var(--accent);
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .card.done {
+      border-color: var(--primary);
+      opacity: 0.72;
+    }
+
+    .dhikr-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      line-height: 2.05;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .source-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meaning-box {
+      display: none;
+      background: var(--bg);
+      border-right: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .meaning-box.open {
+      display: block;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .count-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 110px;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .count-btn:active {
+      transform: scale(0.96);
+    }
+
+    .card.done .count-btn {
+      background: #4b7f72;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 0 16px;
+    }
+
+    @media (max-width: 600px) {
+      .dhikr-text {
+        font-size: 1.35rem;
+      }
+      .count-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <h1>رضيت</h1>
+        <span>Radeet — أذكار موثقة بالقرآن والسنة</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">الوضع الليلي</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>أذكار وأدعية ثابتة ومخرّجة من القرآن الكريم والسنة النبوية الصحيحة، بتجربة قراءة هادئة وبدون إعلانات مزعجة.</p>
+    </section>
+
+    <div class="controls-row" id="tabs">
+      <button class="tab-btn active" data-cat="morning">أذكار الصباح</button>
+      <button class="tab-btn" data-cat="evening">أذكار المساء</button>
+      <button class="tab-btn" data-cat="sleep">أذكار النوم</button>
+      <button class="tab-btn" data-cat="feeling">حسب الحالة والشعور</button>
+      <button class="tab-btn" data-cat="notes">تنبيهات وتصحيحات</button>
+    </div>
+
+    <div class="controls-row" id="timeFilter">
+      <button class="filter-btn active" data-mode="all">الورد الكامل</button>
+      <button class="filter-btn" data-mode="quick">ورد سريع (3 دقائق)</button>
+    </div>
+
+    <div class="progress-wrap" id="progressBar">
+      <div class="progress-text" id="progressText">أنجزت 0 من 0</div>
+      <button class="reset-btn" id="resetBtn" type="button">إعادة العدّ</button>
+    </div>
+
+    <div id="athkarList"></div>
+  </main>
+
+  <footer>
+    <p>منصة «رضيت | Radeet» — جميع النصوص في هذه النسخة الأولية منتقاة من القرآن الكريم وصحيحي البخاري ومسلم وحصن المسلم. يُرجى المراجعة العلمية الدورية قبل الإطلاق العام.</p>
+  </footer>
+
+  <script>
+    const DATA = {
+      morning: [
+        {
+          id: "m1",
+          quick: true,
+          text: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةاختيار ممتاز وموفق جداً! اسم **«رضيت» (`Radeet`)** قصير، سهل النطق والحفظ، وله وقع إيماني دافئ ومباشر، كما أنه مناسب جداً ليكون رابطاً لموقع (`radeet` على GitHub Pages الآن، أو `radeet.com` مستقبلاً).
+
+إليك **ملف البداية الجاهز (`index.html`)** لموقع **«رضيت» (`Radeet`)** لكي ترفعه مباشرة على حسابك في **GitHub** وتراه يعمل أمامك خلال دقائق.
+
+---
+
+### أولاً: ماذا يضم هذا الإصدار الأول؟
+* **هوية «رضيت»** مع تصميم عربي هادئ (RTL) متجاوب مع الهاتف والكمبيوتر.
+* **أقسام الأذكار:** أذكار الصباح، أذكار المساء، أذكار النوم، وأذكار حسب الحالة والشعور (مثل الضيق والقلق).
+* **شارة التوثيق** أسفل كل ذكر (المصدر والدرجة/التخريج)، و**زر "افهم ما تقول"** لعرض الفضل أو المعنى باختصار.
+* **محرك الورد حسب الوقت** (3 دقائق / كامل) + **عدّاد تسبيح لمسي** + **الوضع الليلي والنهاري**.
+* *ملاحظة:* يعمل الملف مباشرة في المتصفح بدون الحاجة لأي خوادم أو قواعد بيانات مدفوعة، ويحفظ اختيار الوضع الليلي محلياً في متصفح المستخدم.
+
+---
+
+### ثانياً: كود ملف `index.html`
+
+انسخ الكود التالي بالكامل، واحفظه على جهازك في ملف باسم **`index.html`** (بترميز UTF-8):
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رضيت | Radeet - أذكار موثقة</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1c2b24;
+      --muted: #5a6f65;
+      --accent: #1e6b52;
+      --accent-soft: #e6f2ee;
+      --border: #dce5e1;
+      --done: #d4ebe2;
+    }
+
+    body.dark {
+      --bg: #101714;
+      --card: #18231f;
+      --text: #edf3f0;
+      --muted: #9eb3aa;
+      --accent: #4db390;
+      --accent-soft: #1f332c;
+      --border: #283832;
+      --done: #1e3b30;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 16px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn, .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .filters-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .card.completed {
+      background: var(--done);
+      border-color: var(--accent);
+    }
+
+    .dhikr-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .counter-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .info-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .info-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border-right: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .info-box.open {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin: 32px 0 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>رضيت <span style="font-size:1rem;font-weight:400;">Radeet</span></h1>
+        <p>أذكار يومية موثقة من القرآن الكريم والسنة النبوية الصحيحة</p>
+      </div>
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+    </header>
+
+    <div class="controls" id="tabs">
+      <button class="tab-btn active" onclick="setCategory('morning', this)">أذكار الصباح</button>
+      <button class="tab-btn" onclick="setCategory('evening', this)">أذكار المساء</button>
+      <button class="tab-btn" onclick="setCategory('sleep', this)">أذكار النوم</button>
+      <button class="tab-btn" onclick="setCategory('feeling', this)">حسب الحالة والشعور</button>
+    </div>
+
+    <div class="filters-row">
+      <div>
+        <span>الورد: </span>
+        <button class="filter-btn active" onclick="setMode('all', this)">كامل</button>
+        <button class="filter-btn" onclick="setMode('short', this)">مختصر (3 دقائق)</button>
+      </div>
+      <button class="icon-btn" onclick="resetCounters()">↺ إعادة العد</button>
+    </div>
+
+    <main id="list"></main>
+
+    <footer>
+      رضيت (Radeet) — كل نص يُراجع مصدره وتخريجه بعناية قبل الاعتماد النهائي.
+    </footer>
+  </div>
+
+  <script>
+    const ATHKAR_DATA = [
+      {
+        id: 1,
+        category: ["morning", "evening"],
+        short: true,
+        text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+        source: "سنن أبي داود / الترمذي (أُدرج في حصن المسلم)",
+        count: 3,
+        meaning: "إعلان الرضا التام بالله رباً ومدبّراً، وبالإسلام منهجاً، وبنبينا محمد ﷺ نبياً ورسولاً."
+      },
+      {
+        id: 2,
+        category: ["morning", "evening"],
+        short: true,
+        text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+        source: "النسائي في السنن الكبرى / مستدرك الحاكم",
+        count: 1,
+        meaning: "طلب العون من الله وحده لإصلاح أمور الدنيا والآخرة وعدم ترك العبد لحوله وقوته."
+      },
+      {
+        id: 3,
+        category: ["morning"],
+        short: true,
+        text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+        source: "سنن الترمذي / ابن ماجه",
+        count: 1,
+        meaning: "استحضار أن الحياة والتدبير والبعث كلها بقدرة الله تعالى."
+      },
+      {
+        id: 4,
+        category: ["evening"],
+        short: true,
+        text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+        source: "سنن الترمذي",
+        count: 1,
+        meaning: "تسليم الأمر لله في المساء وتذكّر أن المرجع والمصير إليه."
+      },
+      {
+        id: 5,
+        category: ["sleep"],
+        short: true,
+        text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+        source: "صحيح البخاري",
+        count: 1,
+        meaning: "النوم وفاة صغرى، فيُفتتح بذكر الله وتفويض الأمر إليه."
+      },
+      {
+        id: 6,
+        category: ["feeling"],
+        short: true,
+        text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.",
+        source: "سورة آل عمران: 173 / صحيح البخاري",
+        count: 1,
+        meaning: "تُقال عند الخوف أو الكرب أو مواجهة المواقف الصعبة، أي الله كافينا ونعم المُعتمد عليه."
+      }
+    ];
+
+    let currentCategory = "morning";
+    let currentMode = "all";
+    let progress = {};
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function increment(id, target) {
+      const current = progress[id] || 0;
+      if (current < target) {
+        progress[id] = current + 1;
+        render();
+      }
+    }
+
+    function resetCounters() {
+      progress = {};
+      render();
+    }
+
+    function toggleInfo(id) {
+      const box = document.getElementById("info-" + id);
+      if (box) box.classList.toggle("open");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("radeet-theme", isDark ? "dark" : "light");
+      document.getElementById("themeToggle").textContent = isDark ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+    }
+
+    function render() {
+      const list = document.getElementById("list");
+      const items = ATHKAR_DATA.filter(item =>
+        item.category.includes(currentCategory) && (currentMode === "all" || item.short)
+      );
+
+      list.innerHTML = items.map(item => {
+        const count = progress[item.id] || 0;
+        const done = count >= item.count;
+        return `
+          <article class="card ${done ? "completed" : ""}">
+            <div class="dhikr-text">${item.text}</div>
+            <div class="meta-row">
+              <span class="badge">المصدر: ${item.source}</span>
+              <span class="badge">التكرار: ${item.count}</span>
+            </div>
+            <div class="card-actions">
+              <button class="counter-btn" onclick="increment(${item.id}, ${item.count})">
+                ${done ? "✓ تم" : `${count} / ${item.count}`}
+              </button>
+              <button class="info-btn" onclick="toggleInfo(${item.id})">افهم ما تقول</button>
+            </div>
+            <div class="info-box" id="info-${item.id}">
+              ${item.meaning}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    if (localStorage.getItem("radeet-theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeToggle").textContent = "☀️ الوضع النهاري";
+    }
+
+    render();
+  </script>
+</body>
+</html>
